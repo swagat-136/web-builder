@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI Web Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* CRITICAL MOBILE FIX: Use dvh to prevent mobile browser chrome from hiding the input bar */
+        body { 
+            min-height: 100dvh; 
+            display: flex; 
+            flex-direction: column; 
+            overflow: hidden; 
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Sidebar scroll area */
+        #project-list {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.1) transparent;
+        }
+
+        iframe {
+            background: white;
+            border-radius: 8px;
+        }
+
+        pre {
+            scrollbar-width: thin;
+            background: #000;
+        }
+
+        .loader {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #3498db;
+            border-radius: 50%;
+            width: 14px;
+            height: 14px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="font-sans">
+
+    <div class="flex flex-1 overflow-hidden h-full">
+        
+        <aside class="glass w-64 flex-shrink-0 flex flex-col hidden md:flex">
+            <div class="p-4 border-b border-white/10">
+                <button onclick="newProject()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded-lg transition-all shadow-lg flex items-center justify-center gap-2">
+                    <span>+</span> New Project
+                </button>
+            </div>
+            
+            <div id="project-list" class="flex
